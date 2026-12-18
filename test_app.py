@@ -16,6 +16,8 @@ def run_tests():
     print("1. Testing GET / ...")
     res = client.get("/")
     assert res.status_code == 200
+    assert res.headers.get("X-Content-Type-Options") == "nosniff"
+    assert res.headers.get("X-Frame-Options") == "SAMEORIGIN"
     assert b"Something is waiting inside your heart." in res.data
     print("   [OK] Passed")
 
